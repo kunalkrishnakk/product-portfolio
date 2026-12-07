@@ -121,7 +121,7 @@ footer{padding:28px 0 40px;color:var(--mu);text-align:center;font-size:.9rem}
 <div class="grid" id="cases" aria-live="polite"></div>
 </div></section>
 
-<section id="experience"><div class="wrap">
+<section id="experience" tabindex="-1"><div class="wrap">
 <h2>Experience</h2>
 <p class="lead">Choose a company to read the full story. Use the arrow keys to move between tabs.</p>
 <div class="tabs" role="tablist" aria-label="Companies" id="tabs"></div>
@@ -190,7 +190,7 @@ $("#panel").setAttribute("aria-labelledby","t"+ti);
 $("#panel").innerHTML=`<div class="meta"><h3>${x.r}</h3><span>${x.d}${x.l?" · "+x.l:""}</span></div><ul class="bul">${items.map(b=>`<li>${b.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}</li>`).join("")}</ul>${x.b.length>LIM?`<button class="btn sec" id="more" type="button" aria-expanded="${all}">${all?"Show fewer":"Show all "+x.b.length+" highlights"}</button>`:""}`}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){ti=+b.dataset.i;all=false;drawX()}});
 $("#tabs").addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;ti=(ti+k+xp.length)%xp.length;all=false;drawX();$("#t"+ti).focus()});
-$("#panel").addEventListener("click",e=>{if(e.target.id==="more"){all=!all;drawX();$("#more").focus()}});drawX();
+$("#panel").addEventListener("click",e=>{if(e.target.id==="more"){const expanding=!all;all=!all;drawX();if(expanding){$("#experience").focus()}else{$("#more").focus()}}});drawX();
 
 const sk={"Product & analytics":["JIRA","CleverTap","Google Analytics","Funnel analysis","A/B testing","Product metrics","Lead scoring","CMS","SDLC","Feature prioritization","Product backlog","Product roadmap"],"Payments & fintech":["UPI","BBPS","eNACH","Card payments","Payment gateway","POS","Net Banking","Wallets","BNPL","Merchant onboarding","PCI-DSS","Fraud & risk","RBI compliance","Card networks","SDK & API integrations","3DS 2.0","Tokenization"],"Documentation & strategy":["BRD","PRD","UAT","GTM strategy","Stakeholder management","Market research","Compliance documentation","Agile"],"Design & UX":["Figma","UX research","Clickstream analysis","Funnel optimization","SEO","Content strategy"]};
 $("#skillgrid").innerHTML=Object.entries(sk).map(([k,v])=>`<div class="sk"><h3>${k}</h3><ul>${v.map(s=>`<li>${s}</li>`).join("")}</ul></div>`).join("");
